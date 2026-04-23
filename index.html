@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TES KECERMATAN - Persona Research & Consulting</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --navy: #0b2340;
+            --gold: #d4a017;
+            --white: #ffffff;
+            --gray: #f1f5f9;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            height: 100%;
+            overflow: hidden;
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        /* Background Animasi Partikel */
+        .bg-animate {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a3a5f 0%, #0b2340 100%);
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(212, 160, 23, 0.2);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-100px) translateX(50px); }
+            50% { transform: translateY(-200px) translateX(-20px); }
+            75% { transform: translateY(-100px) translateX(-50px); }
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .icon-box {
+            font-size: 60px;
+            color: var(--gold);
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px rgba(212, 160, 23, 0.5));
+        }
+
+        h1 { font-size: 1.4rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 2px; }
+        p { font-size: 0.85rem; color: #a0aec0; margin-bottom: 30px; }
+
+        .menu-grid {
+            display: none;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .menu-item {
+            background: var(--white);
+            color: var(--navy);
+            padding: 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 5px solid var(--gold);
+        }
+
+        .menu-item:hover { transform: translateX(8px); background: var(--gold); color: white; }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            box-sizing: border-box;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        input::placeholder { color: rgba(255,255,255,0.4); }
+
+        .btn-login {
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-login:hover { background: #eab308; box-shadow: 0 0 20px rgba(212, 160, 23, 0.4); }
+
+        .error { color: #fc8181; font-size: 0.8rem; margin-top: 10px; font-weight: bold; }
+        
+        #expiryInfo { font-size: 11px; color: var(--gold); margin-top: 15px; font-weight: bold; }
+
+        footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animate" id="particles"></div>
+
+    <div class="container">
+        <div class="login-card">
+            <div class="icon-box"><i class="fas fa-file-signature"></i></div>
+            <h1>TES KECERMATAN</h1>
+            <p>HURUF HILANG | Persona Research & Consulting</p>
+
+            <div id="loginArea">
+                <input type="password" id="passInput" placeholder="PASSWORD AKSES">
+                <button class="btn-login" onclick="validate()">MASUK KE MENU</button>
+                <div id="msg" class="error"></div>
+            </div>
+
+            <div id="menuArea" class="menu-grid">
+                <a href="huruf_mudah_1.html" class="menu-item">
+                    <span><i class="fas fa-layer-group"></i> &nbsp; PAKET HURUF MUDAH</span>
+                    <i class="fas fa-play-circle"></i>
+                </a>
+                <a href="huruf_adv_4.html" class="menu-item">
+                    <span><i class="fas fa-trophy"></i> &nbsp; PAKET HURUF ADVANCED</span>
+                    <i class="fas fa-play-circle"></i>
+                </a>
+                <div id="expiryInfo"></div>
+            </div>
+        </div>
+
+        <footer>&copy; 2026 Persona Research & Consulting</footer>
+    </div>
+
+    <script>
+        const PASS = "adjilanjar";
+        const MAX_DEV = 3;
+        const DAYS = 7;
+
+        // Animasi Partikel
+        const container = document.getElementById('particles');
+        for(let i=0; i<20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 80 + 20 + 'px';
+            p.style.width = size; p.style.height = size;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animationDelay = Math.random() * 10 + 's';
+            p.style.opacity = Math.random() * 0.3;
+            container.appendChild(p);
+        }
+
+        function validate() {
+            const val = document.getElementById('passInput').value;
+            const msg = document.getElementById('msg');
+
+            if(val !== PASS) {
+                msg.textContent = "PASSWORD TIDAK VALID!";
+                return;
+            }
+
+            // Identifikasi Perangkat Sederhana
+            let devId = localStorage.getItem('prc_dev_id');
+            if(!devId) {
+                devId = 'ID-' + Math.random().toString(36).substr(2, 5).toUpperCase();
+                localStorage.setItem('prc_dev_id', devId);
+            }
+
+            // Hitung Perangkat & Masa Aktif
+            // Catatan: Karena ini file statis, simulasi device ke-2 dilakukan via counter di localStorage
+            let devCount = parseInt(localStorage.getItem('prc_dev_count') || "0");
+            let firstSeen = localStorage.getItem('prc_first_seen');
+
+            if(!localStorage.getItem('prc_registered')) {
+                devCount++;
+                localStorage.setItem('prc_dev_count', devCount);
+                localStorage.setItem('prc_registered', 'true');
+            }
+
+            // Trigger Expired: Aktif saat device ke-2 login
+            let expiryTime = localStorage.getItem('prc_expiry');
+            const now = new Date().getTime();
+
+            if(devCount >= 2 && !expiryTime) {
+                expiryTime = now + (DAYS * 24 * 60 * 60 * 1000);
+                localStorage.setItem('prc_expiry', expiryTime);
+            }
+
+            // Cek Limit Device
+            if(devCount > MAX_DEV) {
+                alert("Batas maksimal 3 perangkat telah tercapai.");
+                return;
+            }
+
+            // Cek Expired
+            if(expiryTime && now > parseInt(expiryTime)) {
+                alert("Masa akses 7 hari telah berakhir.");
+                return;
+            }
+
+            // Tampilkan Sisa Waktu
+            if(expiryTime) {
+                const diff = parseInt(expiryTime) - now;
+                const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('expiryInfo').textContent = "MASA AKTIF TERSISA: " + days + " HARI";
+            } else {
+                document.getElementById('expiryInfo').textContent = "STATUS: AKTIF (MENUNGGU PERANGKAT KE-2)";
+            }
+
+            document.getElementById('loginArea').style.display = 'none';
+            document.getElementById('menuArea').style.display = 'grid';
+        }
+    </script>
+</body>
+</html>
